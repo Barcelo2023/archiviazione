@@ -5,6 +5,8 @@
         <meta charset="UTF-8">
         <meta name="viewport"  content="width=device-width,
         initial-scale=1.0"> 
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+         <script  src="dataora.js"></script>
         <title>htlm scroll</title>
      </head>
      <style>
@@ -48,12 +50,18 @@
       background-color:#35393d; 
       color: #83abd8;
 }
+
+    #datetime{
+    color: #83abd8;
+    font-size: large;
+    }
     
      </style>
      <body>
          
 
     <div id="contenitore">
+       <div  id="datetime"> </div>  
      <h2>Elenco note inserite</h2>
      <p id="nome">nome archivio</p> 
      
@@ -66,6 +74,7 @@
 
         </div>
       <script>
+             caricodata();
 
          function leggichiavi(){
            const testoOriginale = document.getElementById('arch').value;
