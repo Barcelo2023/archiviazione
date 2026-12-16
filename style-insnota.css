@@ -23,7 +23,7 @@ html, body {
 }
 
 /* Allineamento testi */ 
-.container h2, .container p {
+.container h1, h2, .container p {
   margin: 0;
   text-align: center;
   color: #83abd8;
