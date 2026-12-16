@@ -63,10 +63,7 @@
     <div id="contenitore">
        <div  id="datetime"> </div>  
      <h2>Elenco note inserite</h2>
-     <p id="nome">nome archivio</p> 
-     
-     <input type="text" id="arch" autocomplete="off">
-     <div  id="error"   ></div>
+        
 
      <button onclick="leggichiavi()">Leggi note</button>
      <button onclick="inizio()"  id="ritorna">Pagina iniziale</button>
@@ -77,18 +74,9 @@
              caricodata();
 
          function leggichiavi(){
-           const testoOriginale = document.getElementById('arch').value;
-                 const archivio = testoOriginale.toLowerCase().replace(/ /g, "");
- 
-                   lunghezza = archivio.length;                            
-                 if (lunghezza  < 5){
-                 document .getElementById("error").innerText = "Nome archivio mancante o errato "; 
-                 return                                   
-                 } 
-
-                  document .getElementById("error").innerText= "" ; 
            
-               const request = indexedDB.open(archivio, 1);
+           
+               const request = indexedDB.open('promemoria', 1);
 
                request.onsuccess = function(event) {
                 const db = event.target.result;
@@ -133,9 +121,7 @@
 
              // Aggiunge il nuovo elemento alla fine
              container.appendChild(nuovoElemento);  
-           
-              
-             document .getElementById("arch").value = ""; 
+                                     
 
       return
             }
