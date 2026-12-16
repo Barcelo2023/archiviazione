@@ -13,12 +13,11 @@
         
 
     <div class="container">
-      <div  id="datetime"> </div>  
+      <div  id="datetime"> </div> 
+      <h1>Archiviazione</h1> 
      <h2>Leggi nota</h2>
 
-       <p id="nome"   >Nome archivio</p> 
-      <input type="text" name="archivio" id="archivio"  autocomplete="on">     
-      <div  id="errorarch"  ></div>         
+      
        <p id="tit"   >titolo nota</p> 
       <input type="text" name="titolo" id="titolo" autocomplete="off"  >           
       <div  id="errortitolo"  ></div>          
@@ -28,8 +27,7 @@
       <button onclick="verifica()" 
             type="button" id="verifica" >Richiama nota</button>
 
-       <button onclick="decripta()" disabled = "disabled"; 
-            type="button" id="abilita" >Decripta nota</button>
+       
         <button onclick="inizio()"  id="ritorna">Pagina iniziale</button>    
       
     
@@ -55,33 +53,18 @@
              
              function verifica(){
 
-               const testoOriginale = document.getElementById('archivio').value;
-                 const archivio = testoOriginale.toLowerCase().replace(/ /g, "");
-                                                                       
-                // Risultato: "testo in maiuscolo"
-                
- 
-
-              lunghezza = archivio.length;
-              if(lunghezza  < 5 ){
-                 
-               document .getElementById("errorarch").innerText = "nome archivio mancante o errato "; 
-               return                                   
-                 } 
-               document .getElementById("errorarch").innerText = ""; 
-
-
+              
                const titoloOriginale = document.getElementById('titolo').value;
               let  nota  = titoloOriginale.toLowerCase().replace(/ /g, "");
                                                                     
                lunghezza = nota.length;
-              if(lunghezza  < 5 ){
+              if(lunghezza  < 1 ){
                document .getElementById("errortitolo").innerText = "titolo nota errato o mancante";  
                return
               }
 
             // 1. Apri il database
-              const request = indexedDB.open(archivio, 1);
+              const request = indexedDB.open('promemoria', 1);
 
               request.onsuccess = function(event) {
                const db = event.target.result;
@@ -99,29 +82,14 @@
                getRequest.onsuccess = function(e) {
               const record = e.target.result;
              
-             if (record) {
+             if (!record) {
+               document .getElementById("error").innerText = "titolo nota mancante o errato";
+               return
+             }        
                numeroRandom = record.numero;
                msg = record.messaggio;
-              
-               document.getElementById('message').value = (msg) ; 
-                document.getElementById('abilita').disabled = false; 
-     
-            } else {
-                document .getElementById("error").innerText = "titolo nota mancante o errato";
-               
-    }
-  };
- 
-};
-                
-         
-            }
-    
-                
-                                                                   
-              function decripta(){
-                                                        
-                let  stringaConverti = "";
+            
+               let  stringaConverti = "";
                 let  numero = numeroRandom;
                 
                  let lunghezza = msg.length;  
@@ -145,13 +113,20 @@
                  numero = numero  -1;
             	
 		         stringaConverti+=String.fromCharCode(converti) ;                             
-         
-          } 
+      
+           
               
-                 document.getElementById("message").value = stringaConverti;
-                 
+               
+               document.getElementById('message').value = (stringaConverti) ; 
+           }       
+     }              
+          
+  };
+ 
+};
                 
-      }    
+         
+           
              
                  function inizio(){
                location.href='index.html';
