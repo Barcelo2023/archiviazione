@@ -11,13 +11,12 @@
      <body>
 
        <div class="container">
-        <div  id="datetime"> </div>  
+        <div  id="datetime"> </div> 
+        <h1>Archiviazione</h1> 
        <h2>Cancella nota</h2>
     
       
-       <p id="nome">Nome dell'archivio</p>
-       <input type="text" name="nome" id="arch" autocomplete="on">
-       <div id="error"></div>
+       
        <p id="nomeNota">Nome nota</p>
        <input type="text" name="nome" id="nota" autocomplete="off">
        <div id="errorNota"></div>
@@ -34,30 +33,18 @@
                 function cancella()  { 
            
 
-
-                const testoOriginale = document.getElementById('arch').value;
-                 const archivio = testoOriginale.toLowerCase().replace(/ /g, "");
-                                                                       
-                // Risultato: "testo in maiuscolo"
-
-                let  lunghezza = archivio.length; 
-              
-                 if (lunghezza < 5 || lunghezza > 10)  {
-                  document .getElementById("error").innerText = "nome archivio errato o mancante"; 
-                  return
-                 } 
            
                  const notaOriginale = document.getElementById('nota').value;
                  let  nota  = notaOriginale.toLowerCase().replace(/ /g, "");
                                                                     
                  lunghezza = nota.length;
-                 if(lunghezza  < 5 ){
+                 if(lunghezza  < 1 ){
                 document .getElementById("errorNota").innerText = " nota errata o mancante";  
                 return
                 }
                                                
                   // 1. Apri la connessione al database
-                const request = indexedDB.open(archivio, 1);
+                const request = indexedDB.open('promemoria', 1);
  
                  request.onupgradeneeded = (event) => {
                   document .getElementById("error").innerText = "nome archivio errato o mancante";  
@@ -82,7 +69,7 @@
                     document .getElementById("errorNota").innerText = " nota cancellata";       
                       return
                        };
-
+                      document .getElementById("errorNota").innerText = " nota non presente";   
                     deleteRequest.onerror = function(event) {
   document .getElementById("errorNota").innerText =("Errore cancellazione:", event.target.error);
      return
