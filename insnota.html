@@ -12,11 +12,10 @@
  <body>
 
      <div class="container">
-      <div  id="datetime"> </div>  
+      <div  id="datetime"> </div> 
+      <h1>Archiviazione</h1> 
      <h2>Inserisci nota</h2>
-        <div  id="tit"   >Nome Archivio</div>
-     <input type="text"   id="archivio"  required  autocomplete="on" >     
-      <div  id="errorarch"   ></div>
+     
       <div  id="tit"   >Titolo nota</div>
      <input type="text"   id="titolo"  required  autocomplete="off">     
       <div  id="errortitolo"   ></div>
@@ -63,15 +62,7 @@
                   
                  function cripta() { 
 
-                 const testoOriginale = document.getElementById('archivio').value;
-                 const archivio = testoOriginale.toLowerCase().replace(/ /g, "");
- 
-                   lunghezza = archivio.length;                            
-                 if (lunghezza  < 5){
-                 document .getElementById("errorarch").innerText = "Nome archivio mancante o errato "; 
-                 return                                   
-                 } 
-                  document .getElementById("errorarch").innerText = "";  
+                
                  const titoloOriginale = document.getElementById('titolo').value;
                  const titolo = titoloOriginale.toLowerCase().replace(/ /g, "");
 
@@ -120,7 +111,7 @@
                  // 1.  apro database'
    
                  let db;
-                const request = indexedDB.open(archivio, 1);
+                const request = indexedDB.open('promemoria', 1);
 
                     request.onupgradeneeded = (event) => {
                     document .getElementById("errorarch").innerText = "nome archivio errato o mancante";  
