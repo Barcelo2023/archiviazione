@@ -1,94 +1,93 @@
-/* ==========================================================================
-   1. RESET GLOBALE E CONTENITORE PRINCIPALE (A TUTTO SCHERMO)
-   ========================================================================== */
+/* Reset globale per mobile (mantiene la coerenza) */
 html, body {
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden; /* Blocca lo scroll per un effetto App nativa */
+  overflow-x: hidden;
   font-family: sans-serif;
 }
 
+/* Il contenitore principale (stessi parametri dell'altra pagina) */
 .container {
   display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start;       /* Allinea dall'alto in modo ordinato */
-  align-items: center;
-  height: 100vh;
-  width: 100vw;
-  padding: 15px;
+  flex-direction: column !important; /* Mette tutto in colonna verticale */
+  justify-content: center;           /* Centra verticalmente nello schermo */
+  align-items: center;               /* Centra orizzontalmente tutti gli elementi */
+  min-height: 100vh;                 /* Occupa tutta l'altezza del telefono */
+  width: 100vw;                      /* Occupa tutta la larghezza del telefono */
+  padding: 20px;
+  gap: 12px;                         /* Gap leggermente ridotto (10px) per far stare comodamente 4 bottoni e la textarea senza scrollare */
   box-sizing: border-box;
-  background-color: #242433;         /* Colore di sfondo della tua app */
+   background-color: #242433;             /* Cambialo pure con il tuo colore personalizzato */
 }
 
-/* ==========================================================================
-   2. TITOLI E POSIZIONAMENTO VERTICALE
-   ========================================================================== */
-.container h1, h2 {
-   transform: translateY(15px);
-   color: #83abd8;  
+/* Allineamento testi */
+ .container h1, .container h2, .container p {
+  margin: 0;
+  text-align: center;
+  color: #83abd8;
 }
-#datetime{
+ #datetime{
 color: #83abd8;
 font-size: large;
 }
 
-.container p {
-   
-   color: #83abd8; 
-   margin-top: 20px;
+.container input {
+  width: 90%;
+  max-width: 360px;
+  padding: 14px 10px;           /* Meno spazio vuoto a destra e sinistra */
+  font-family: monospace;       /* Ideale per chiavi: ogni carattere ha larghezza fissa */
+  font-size: 18px !important;   /* Abbastanza piccolo da far entrare 20 caratteri su mobile */
+  letter-spacing: 0.5px;        /* Leggera spaziatura per leggere bene la chiave */
+  border-radius: 8px;
+  box-sizing: border-box;
+  background-color: white;
+  color: black;
 }
-
-/* Il blocco centrale che racchiude i 5 pulsanti e la DATA */
-
-
-/* Uniforma la larghezza di tutti gli input e i bottoni */
-.container input, 
+/* Uniforma la larghezza di input, bottoni E della textarea */
+ 
 .container button {
-  width: 90%;                    /* Larghezza ideale per i pollici su mobile */
+ width: 90%;                    /* Larghezza ideale per i pollici su mobile */
   max-width: 360px;              /* Impedisce che diventino troppo larghi su tablet/PC */
   padding: 14px;                  /* Dimensione comoda da cliccare su touchscreen */
   font-size: 22px;                   /* Evita lo zoom automatico fastidioso su iOS */
   border-radius: 8px;
-  
+ 
   box-sizing: border-box;
-   background-color:#35393d; 
-   color: #83abd8;
+   background-color:#35393d;
+   color: #83abd8; 
+ 
 }
 
-#arch{
-    background-color:white ;
-    color: black;
-    transform: translateY(-10px);
-}
-#nomeNota{
-    margin-top: 10px;
-    
-    
+/* Gestione elementi disabilitati (disabled) */
+.container [disabled] {
+  background-color: #e9ecef !important;
+  color: #35393d !important;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 
-#nota{
-    transform: translateY(-10px);
-    background-color:white ;
-    color: black;
+#titolo{
+   background-color: hsl(0, 8%, 87%); 
+ color: black; 
 }
-#cancella{
-   margin-top: 40px;
-}
-#ritorna{
-   transform: translateY(10px);
-}
-#error{
-     color: red;
-     margin-top: 4px;
-    
-}  
 
-#errorNota{
-     color: red;
-     margin-top: 4px;
-    
-}  
 
+#tit{
+
+ color: #83abd8; 
+}
+
+
+#errorNota {
+  color: red;
+  font-size: 16px;
+  text-align: center;
+}
+#cancNota {
+   color: #83abd8; 
+  font-size: 16px;
+  text-align: center;
+}
