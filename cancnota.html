@@ -20,6 +20,8 @@
        <p id="nomeNota">Nome nota</p>
        <input type="text" name="nome" id="nota" autocomplete="off">
        <div id="errorNota"></div>
+       <div id="cancNota"></div>
+       <button onclick="cerca()" id="cerca" >Cerca nota</button> 
        <button onclick="cancella()" id="cancella" >Cancella nota</button> 
        <button onclick="inizio()"  id="ritorna">Pagina iniziale</button>
 
@@ -29,28 +31,60 @@
         
     <script>
                  caricodata();
-              
-                function cancella()  { 
+                 
+                  function cerca()  { 
            
 
-           
                  const notaOriginale = document.getElementById('nota').value;
-                 let  nota  = notaOriginale.toLowerCase().replace(/ /g, "");
-                                                                    
-                 lunghezza = nota.length;
+                  nota  = notaOriginale.toLowerCase().replace(/ /g, "");
+                                                   
+                let lunghezza = nota.length;
                  if(lunghezza  < 1 ){
-                document .getElementById("errorNota").innerText = " nota errata o mancante";  
+                document .getElementById("errorNota").innerText = " nome nota mancante ";  
                 return
                 }
                                                
-                  // 1. Apri la connessione al database
+                 // 1. Apri il database
+              
+              const request = indexedDB.open('promemoria', 1);
+ 
+              request.onsuccess = function(event) {
+               const db = event.target.result;
+
+             // 2. Apri una transazione in lettura
+               const transaction = db.transaction(["note"], "readonly");
+
+             // 3. Accedi allo store
+               const Store = transaction.objectStore("note");
+   
+             // 4. Leggi il record con una specifica chiave (es. 123)
+              const getRequest = Store.get(nota);
+
+              // 5. Gestisci il successo della lettura
+               getRequest.onsuccess = function(e) {
+              const record = e.target.result;
+  
+             if (!record) {
+              document .getElementById("errorNota").innerText = "nota non presente";
+
+              return
+             } 
+
+    
+      
+             document .getElementById("cancNota").innerText = " nota presente";        
+            document .getElementById("cancella").disabled = false;
+            document .getElementById("cerca").disabled = true;
+             document .getElementById("errorNota").innerText = "";
+          }
+              
+       };
+    };
+               function cancella() {
+                     // 1. Apri la connessione al database
                 const request = indexedDB.open('promemoria', 1);
  
-                 request.onupgradeneeded = (event) => {
-                  document .getElementById("error").innerText = "nome archivio errato o mancante";  
-                   return 
-
-                    }
+      
                  request.onsuccess = function(event) {
                   const db = event.target.result;
 
@@ -66,18 +100,16 @@
 
                      // 5. Gestisci il successo o l'errore
                       deleteRequest.onsuccess = function(event) {
-                    document .getElementById("errorNota").innerText = " nota cancellata";       
+                    document .getElementById("cancNota").innerText = " nota cancellata"; 
+                    document .getElementById("cancella").disabled= true;      
                       return
-                       };
-                      document .getElementById("errorNota").innerText = " nota non presente";   
-                    deleteRequest.onerror = function(event) {
-  document .getElementById("errorNota").innerText =("Errore cancellazione:", event.target.error);
-     return
-           };
-          };
+                };
+                  
+              }; 
 
-              
-       }
+            }
+ 
+       
 
                function inizio(){
                location.href='index.html';
