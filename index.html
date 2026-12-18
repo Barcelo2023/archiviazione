@@ -38,7 +38,17 @@
      <script> 
                caricodata();
           
-             
+               let db;
+               let request = indexedDB.open('promemoria', 1);               
+
+                request.onupgradeneeded = (event) => {
+                db = event.target.result;
+                if (!db.objectStoreNames.contains("note")) {
+                 db.createObjectStore("note", { keyPath: "id", autoIncrement: true });
+               
+              }
+              
+            }
                                           
                function insnota()
                {                      
